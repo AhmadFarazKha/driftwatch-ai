@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driftwatch-ai"
+version = "1.0.0"
+description = "Dataset and prediction drift monitor: Population Stability Index, Kolmogorov-Smirnov, categorical shift and missing-rate drift from two CSVs, implemented from scratch in pure Python stdlib, with JSON + Markdown reports and CI exit codes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+keywords = [
+    "mlops",
+    "model-monitoring",
+    "data-drift",
+    "population-stability-index",
+    "kolmogorov-smirnov",
+    "machine-learning",
+    "python",
+]
+# The monitor itself has zero runtime dependencies (pure stdlib).
+dependencies = []
+
+[project.optional-dependencies]
+demo = ["Pillow>=10"]
+
+[project.scripts]
+driftwatch = "driftwatch.cli:main"
+
+[tool.setuptools]
+packages = ["driftwatch"]
