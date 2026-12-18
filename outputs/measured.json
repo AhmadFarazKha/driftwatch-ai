@@ -1,0 +1,92 @@
+{
+  "sample": "synthetic seeded sample (driftwatch/sample.py), 2,000 reference rows vs 2,000 current rows, 8 columns",
+  "reference_rows": 2000,
+  "current_rows": 2000,
+  "columns_compared": 8,
+  "overall_verdict": "DRIFT",
+  "overall_drift_score": 72.8,
+  "column_counts": {
+    "STABLE": 3,
+    "WATCH": 1,
+    "DRIFT": 4
+  },
+  "cli_exit_code": 1,
+  "per_column": {
+    "age_years": {
+      "type": "numeric",
+      "verdict": "STABLE",
+      "drift_score": 13.1,
+      "psi": 0.004,
+      "ks_statistic": 0.028,
+      "reference_mean": 38.29,
+      "current_mean": 37.9995,
+      "missing_delta_pp": 0.0
+    },
+    "income_usd": {
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 95.6,
+      "psi": 0.781,
+      "ks_statistic": 0.372,
+      "reference_mean": 51981.4076,
+      "current_mean": 64671.8088,
+      "missing_delta_pp": 6.0
+    },
+    "session_minutes": {
+      "type": "numeric",
+      "verdict": "STABLE",
+      "drift_score": 11.1,
+      "psi": 0.01,
+      "ks_statistic": 0.023,
+      "reference_mean": 24.0893,
+      "current_mean": 24.0305,
+      "missing_delta_pp": 0.0
+    },
+    "credit_score": {
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 92.0,
+      "psi": 0.632,
+      "ks_statistic": 0.334,
+      "reference_mean": 689.6795,
+      "current_mean": 648.115,
+      "missing_delta_pp": 0.0
+    },
+    "model_prediction_prob": {
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 98.2,
+      "psi": 1.001,
+      "ks_statistic": 0.419,
+      "reference_mean": 0.3209,
+      "current_mean": 0.4698,
+      "missing_delta_pp": 0.0
+    },
+    "device_type": {
+      "type": "categorical",
+      "verdict": "STABLE",
+      "drift_score": 5.4,
+      "psi": 0.002,
+      "tvd": 0.011,
+      "missing_delta_pp": 0.0
+    },
+    "region": {
+      "type": "categorical",
+      "verdict": "DRIFT",
+      "drift_score": 78.1,
+      "psi": 0.38,
+      "tvd": 0.275,
+      "missing_delta_pp": 0.0
+    },
+    "plan_tier": {
+      "type": "categorical",
+      "verdict": "WATCH",
+      "drift_score": 53.1,
+      "psi": 0.096,
+      "tvd": 0.151,
+      "missing_delta_pp": 0.0
+    }
+  },
+  "analysis_runtime_ms": 61.7,
+  "runtime_dependencies": 0
+}

@@ -1,0 +1,491 @@
+{
+  "tool": "driftwatch-ai",
+  "reference": {
+    "source": "examples/reference.csv",
+    "rows": 2000
+  },
+  "current": {
+    "source": "examples/current.csv",
+    "rows": 2000
+  },
+  "overall": {
+    "drift_score": 72.76,
+    "verdict": "DRIFT",
+    "column_counts": {
+      "STABLE": 3,
+      "WATCH": 1,
+      "DRIFT": 4
+    }
+  },
+  "schema_notes": [],
+  "alerts": [
+    {
+      "column": "model_prediction_prob",
+      "severity": "DRIFT",
+      "drift_score": 98.17,
+      "message": "model_prediction_prob: PSI 1.001, KS D 0.419, mean 0.3209 -> 0.4698 (PSI at DRIFT level; KS D at DRIFT level; |Cohen's d| at DRIFT level)"
+    },
+    {
+      "column": "income_usd",
+      "severity": "DRIFT",
+      "drift_score": 95.6,
+      "message": "income_usd: PSI 0.781, KS D 0.372, mean 51,981 -> 64,672, missing +6.0 pp (PSI at DRIFT level; KS D at DRIFT level; |Cohen's d| at DRIFT level; missing-rate delta at DRIFT level)"
+    },
+    {
+      "column": "credit_score",
+      "severity": "DRIFT",
+      "drift_score": 92.03,
+      "message": "credit_score: PSI 0.632, KS D 0.334, mean 689.68 -> 648.12 (PSI at DRIFT level; KS D at DRIFT level; |Cohen's d| at DRIFT level)"
+    },
+    {
+      "column": "region",
+      "severity": "DRIFT",
+      "drift_score": 78.14,
+      "message": "region: PSI 0.380, TVD 0.275 (PSI at DRIFT level; TVD at DRIFT level)"
+    },
+    {
+      "column": "plan_tier",
+      "severity": "WATCH",
+      "drift_score": 53.12,
+      "message": "plan_tier: PSI 0.096, TVD 0.151 (TVD at WATCH level)"
+    }
+  ],
+  "columns": [
+    {
+      "column": "age_years",
+      "type": "numeric",
+      "verdict": "STABLE",
+      "drift_score": 13.06,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.004354,
+        "psi_bins_used": 10,
+        "psi_bin_edges": [
+          26.0,
+          30.0,
+          33.0,
+          36.0,
+          38.0,
+          41.0,
+          44.0,
+          47.0,
+          51.0
+        ],
+        "reference_shares": [
+          0.0995,
+          0.0935,
+          0.087,
+          0.1125,
+          0.0755,
+          0.116,
+          0.1105,
+          0.0945,
+          0.1075,
+          0.1035
+        ],
+        "current_shares": [
+          0.108,
+          0.0955,
+          0.093,
+          0.113,
+          0.079,
+          0.117,
+          0.096,
+          0.0935,
+          0.098,
+          0.107
+        ],
+        "ks_statistic": 0.028,
+        "ks_critical_value_alpha_0_05": 0.042944,
+        "ks_p_value_approx": 0.408245,
+        "reference_mean": 38.29,
+        "current_mean": 37.9995,
+        "mean_shift": -0.2905,
+        "mean_shift_pct": -0.758684,
+        "reference_std": 9.708194,
+        "current_std": 9.905936,
+        "std_ratio": 1.020369,
+        "cohens_d": -0.02962,
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": []
+    },
+    {
+      "column": "income_usd",
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 95.6,
+      "metrics": {
+        "reference_n": 1987,
+        "current_n": 1867,
+        "psi": 0.781051,
+        "psi_bins_used": 10,
+        "psi_bin_edges": [
+          36669.2,
+          42099.6,
+          45705.2,
+          48777.8,
+          52009.0,
+          54860.6,
+          58262.4,
+          61956.2,
+          67357.0
+        ],
+        "reference_shares": [
+          0.100151,
+          0.100151,
+          0.099648,
+          0.100151,
+          0.099648,
+          0.100151,
+          0.100151,
+          0.099648,
+          0.100151,
+          0.100151
+        ],
+        "current_shares": [
+          0.035886,
+          0.035886,
+          0.032673,
+          0.044992,
+          0.057847,
+          0.05624,
+          0.078736,
+          0.097483,
+          0.137118,
+          0.423139
+        ],
+        "ks_statistic": 0.371505,
+        "ks_critical_value_alpha_0_05": 0.043771,
+        "ks_p_value_approx": 0.0,
+        "reference_mean": 51981.40765,
+        "current_mean": 64671.808784,
+        "mean_shift": 12690.401134,
+        "mean_shift_pct": 24.413346,
+        "reference_std": 11992.63724,
+        "current_std": 15779.265138,
+        "std_ratio": 1.315746,
+        "cohens_d": 0.909324,
+        "reference_missing_rate": 0.0065,
+        "current_missing_rate": 0.0665,
+        "missing_delta_pp": 6.0
+      },
+      "reasons": [
+        "PSI at DRIFT level",
+        "KS D at DRIFT level",
+        "|Cohen's d| at DRIFT level",
+        "missing-rate delta at DRIFT level"
+      ]
+    },
+    {
+      "column": "session_minutes",
+      "type": "numeric",
+      "verdict": "STABLE",
+      "drift_score": 11.09,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.010068,
+        "psi_bins_used": 10,
+        "psi_bin_edges": [
+          16.4,
+          19.1,
+          20.9,
+          22.5,
+          24.2,
+          25.7,
+          27.3,
+          29.02,
+          31.6
+        ],
+        "reference_shares": [
+          0.0975,
+          0.099,
+          0.1,
+          0.0975,
+          0.102,
+          0.102,
+          0.104,
+          0.098,
+          0.0985,
+          0.1015
+        ],
+        "current_shares": [
+          0.091,
+          0.111,
+          0.092,
+          0.085,
+          0.114,
+          0.112,
+          0.1165,
+          0.085,
+          0.093,
+          0.1005
+        ],
+        "ks_statistic": 0.0235,
+        "ks_critical_value_alpha_0_05": 0.042944,
+        "ks_p_value_approx": 0.633842,
+        "reference_mean": 24.0893,
+        "current_mean": 24.03045,
+        "mean_shift": -0.05885,
+        "mean_shift_pct": -0.244299,
+        "reference_std": 5.970362,
+        "current_std": 5.862005,
+        "std_ratio": 0.981851,
+        "cohens_d": -0.009947,
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": []
+    },
+    {
+      "column": "credit_score",
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 92.03,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.632316,
+        "psi_bins_used": 10,
+        "psi_bin_edges": [
+          632.0,
+          653.0,
+          666.0,
+          678.0,
+          688.0,
+          701.0,
+          714.0,
+          729.0,
+          746.0
+        ],
+        "reference_shares": [
+          0.099,
+          0.0965,
+          0.1,
+          0.1035,
+          0.096,
+          0.104,
+          0.0955,
+          0.1045,
+          0.1,
+          0.101
+        ],
+        "current_shares": [
+          0.3965,
+          0.1275,
+          0.0915,
+          0.0725,
+          0.0615,
+          0.0575,
+          0.0555,
+          0.0445,
+          0.046,
+          0.047
+        ],
+        "ks_statistic": 0.334,
+        "ks_critical_value_alpha_0_05": 0.042944,
+        "ks_p_value_approx": 0.0,
+        "reference_mean": 689.6795,
+        "current_mean": 648.115,
+        "mean_shift": -41.5645,
+        "mean_shift_pct": -6.02664,
+        "reference_std": 44.351982,
+        "current_std": 59.388275,
+        "std_ratio": 1.339022,
+        "cohens_d": -0.793032,
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": [
+        "PSI at DRIFT level",
+        "KS D at DRIFT level",
+        "|Cohen's d| at DRIFT level"
+      ]
+    },
+    {
+      "column": "model_prediction_prob",
+      "type": "numeric",
+      "verdict": "DRIFT",
+      "drift_score": 98.17,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 1.000884,
+        "psi_bins_used": 10,
+        "psi_bin_edges": [
+          0.166,
+          0.221,
+          0.259,
+          0.292,
+          0.324,
+          0.354,
+          0.384,
+          0.4202,
+          0.472
+        ],
+        "reference_shares": [
+          0.099,
+          0.0995,
+          0.098,
+          0.1025,
+          0.0995,
+          0.099,
+          0.1015,
+          0.101,
+          0.0995,
+          0.1005
+        ],
+        "current_shares": [
+          0.027,
+          0.0295,
+          0.032,
+          0.043,
+          0.0495,
+          0.0505,
+          0.0755,
+          0.083,
+          0.1215,
+          0.4885
+        ],
+        "ks_statistic": 0.419,
+        "ks_critical_value_alpha_0_05": 0.042944,
+        "ks_p_value_approx": 0.0,
+        "reference_mean": 0.320937,
+        "current_mean": 0.469788,
+        "mean_shift": 0.148851,
+        "mean_shift_pct": 46.380359,
+        "reference_std": 0.12077,
+        "current_std": 0.158528,
+        "std_ratio": 1.312642,
+        "cohens_d": 1.056289,
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": [
+        "PSI at DRIFT level",
+        "KS D at DRIFT level",
+        "|Cohen's d| at DRIFT level"
+      ]
+    },
+    {
+      "column": "device_type",
+      "type": "categorical",
+      "verdict": "STABLE",
+      "drift_score": 5.35,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.001711,
+        "categories": [
+          "desktop",
+          "mobile",
+          "tablet"
+        ],
+        "reference_shares": [
+          0.308,
+          0.604,
+          0.088
+        ],
+        "current_shares": [
+          0.3165,
+          0.6065,
+          0.077
+        ],
+        "total_variation_distance": 0.011,
+        "chi_square": 3.239851,
+        "chi_square_degrees_of_freedom": 2,
+        "new_categories": [],
+        "vanished_categories": [],
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": []
+    },
+    {
+      "column": "region",
+      "type": "categorical",
+      "verdict": "DRIFT",
+      "drift_score": 78.14,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.380162,
+        "categories": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "reference_shares": [
+          0.205,
+          0.397,
+          0.2525,
+          0.1455
+        ],
+        "current_shares": [
+          0.425,
+          0.17,
+          0.205,
+          0.2
+        ],
+        "total_variation_distance": 0.2745,
+        "chi_square": 790.486527,
+        "chi_square_degrees_of_freedom": 3,
+        "new_categories": [],
+        "vanished_categories": [],
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": [
+        "PSI at DRIFT level",
+        "TVD at DRIFT level"
+      ]
+    },
+    {
+      "column": "plan_tier",
+      "type": "categorical",
+      "verdict": "WATCH",
+      "drift_score": 53.12,
+      "metrics": {
+        "reference_n": 2000,
+        "current_n": 2000,
+        "psi": 0.09575,
+        "categories": [
+          "enterprise",
+          "free",
+          "pro"
+        ],
+        "reference_shares": [
+          0.099,
+          0.617,
+          0.284
+        ],
+        "current_shares": [
+          0.156,
+          0.4655,
+          0.3785
+        ],
+        "total_variation_distance": 0.1515,
+        "chi_square": 202.924962,
+        "chi_square_degrees_of_freedom": 2,
+        "new_categories": [],
+        "vanished_categories": [],
+        "reference_missing_rate": 0.0,
+        "current_missing_rate": 0.0,
+        "missing_delta_pp": 0.0
+      },
+      "reasons": [
+        "TVD at WATCH level"
+      ]
+    }
+  ]
+}
